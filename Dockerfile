@@ -1,4 +1,4 @@
-FROM node:20-alpine AS build
+FROM node:20-alpine3.21 AS build
 
 WORKDIR /app
 
@@ -7,11 +7,13 @@ RUN npm install --omit=dev
 
 COPY . .
 
-FROM gcr.io/distroless/nodejs20-debian12
+FROM gcr.io/distroless/nodejs20-debian12:nonroot
 
 WORKDIR /app
 
 COPY --from=build /app /app
+
+USER nonroot:nonroot
 
 EXPOSE 3000
 

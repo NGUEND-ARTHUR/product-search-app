@@ -1,4 +1,5 @@
 {
+  "$schema": "https://json.schemastore.org/package.json",
   "name": "product-search-app",
   "version": "1.0.0",
   "description": "Full-stack Node.js product search app with authentication and MySQL",

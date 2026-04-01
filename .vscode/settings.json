@@ -1,0 +1,38 @@
+{
+  "json.schemas": [
+    {
+      "fileMatch": [
+        "/package.json"
+      ],
+      "schema": {
+        "type": "object",
+        "properties": {
+          "$schema": { "type": "string" },
+          "name": { "type": "string" },
+          "version": { "type": "string" },
+          "description": { "type": "string" },
+          "main": { "type": "string" },
+          "scripts": {
+            "type": "object",
+            "additionalProperties": { "type": "string" }
+          },
+          "keywords": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "author": { "type": ["string", "object"] },
+          "license": { "type": "string" },
+          "dependencies": {
+            "type": "object",
+            "additionalProperties": { "type": "string" }
+          },
+          "devDependencies": {
+            "type": "object",
+            "additionalProperties": { "type": "string" }
+          }
+        },
+        "required": ["name", "version"]
+      }
+    }
+  ]
+}
