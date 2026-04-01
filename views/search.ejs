@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Search Products | Product Search App</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="topbar">
+      <h1>Product Search</h1>
+      <div class="topbar-right">
+        <span class="welcome">Welcome, <strong><%= currentUser.username %></strong></span>
+        <form action="/logout" method="POST">
+          <button type="submit" class="logout-button">Logout</button>
+        </form>
+      </div>
+    </header>
+
+    <section class="card">
+      <form action="/search" method="POST" class="search-form">
+        <input
+          type="text"
+          name="keyword"
+          placeholder="Search by name or description"
+          value="<%= keyword %>"
+          required
+        />
+        <button type="submit">Search</button>
+      </form>
+
+      <% if (error) { %>
+        <p class="message error"><%= error %></p>
+      <% } %>
+
+      <div class="results">
+        <h2>Results</h2>
+        <% if (results.length === 0) { %>
+          <p>No products found.</p>
+        <% } else { %>
+          <ul class="results-list">
+            <% results.forEach((product) => { %>
+              <li>
+                <p><strong>ID:</strong> <%= product.id %></p>
+                <h3><%= product.name %></h3>
+                <p><%= product.description %></p>
+              </li>
+            <% }) %>
+          </ul>
+        <% } %>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
